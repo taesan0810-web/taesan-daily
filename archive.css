@@ -12,4 +12,4 @@ body:has(.wrap){background:var(--paper);color:var(--ink)}.wrap{max-width:1200px!
 body[data-module="shorts"] .archive-record .cover{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;display:block}
 
 /* Short video thumbnails only; original gallery images remain unchanged. */
-body[data-module="shorts"] .archive-record .cover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;}
+body[data-module="shorts"] .archive-record .cover{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:center;}
