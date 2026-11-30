@@ -1,7 +1,7 @@
 'use strict';
 (() => {
 const ADMIN='0c40000a-9f2c-46dc-8ba7-a0b016e6988e',BASE='https://shwilnzlpychjoasvqtg.supabase.co',TABLE='archive_records',BUCKET='archive-images';
-const definitions={thoughts:{title:'THOUGHTS',subtitle:'想法 / 采访 / 公开文字',parent:'self',categories:['采访','Behind','直播','其他公开内容']},fragments:{title:'FRAGMENTS',subtitle:'故事 / 习惯 / 喜好 / 人物细节',parent:'self',categories:['小故事','习惯','喜好','人物细节']},stage:{title:'STAGE',subtitle:'舞台与直拍',parent:'work',categories:['个人直拍','BOYNEXTDOOR 团体舞台','个人及队外合作舞台']},shorts:{title:'SHORT VIDEOS',subtitle:'SOLO TIKTOK / SPECIAL TIKTOK',parent:'work',categories:['单人 TikTok','Special TikTok']}};
+const definitions={thoughts:{title:'THOUGHTS',subtitle:'想法 / 采访 / 公开文字',parent:'self',categories:['采访','Behind','直播','其他公开内容']},fragments:{title:'FRAGMENTS',subtitle:'故事 / 习惯 / 喜好 / 人物细节',parent:'self',categories:['小故事','习惯','喜好','人物细节']},stage:{title:'STAGE',subtitle:'舞台与直拍',parent:'work',categories:['个人直拍','BOYNEXTDOOR 团体舞台','个人及队外合作舞台']},shorts:{title:'SHORT VIDEOS',subtitle:'SHORT VIDEO ARCHIVE',parent:'work',categories:['单人 TikTok','Special TikTok']}};
 const kind=document.body.dataset.module,cfg=definitions[kind],$=id=>document.getElementById(id),make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const key='taesan-archive-drafts-v1-'+kind;
 let client,admin=false,cloud=[],drafts=[],images=[],busy=false,loadToken=0,visible=24,available=false,loadFailed=false,legacy=[];
@@ -24,7 +24,7 @@ function edit(row){if(busy)return;reset();for(const [id,col]of Object.entries({r
 function renderImages(){const box=$('uploadedImages');box.replaceChildren();images.forEach((path,i)=>box.append(action('移除图片 '+(i+1),()=>{images.splice(i,1);renderImages();})));}
 async function signed(img,path){try{const {data,error}=await client.storage.from(BUCKET).createSignedUrl(path,300);if(error)throw error;img.src=data.signedUrl;}catch{img.alt='图片暂时无法读取';}}
 function draw(row,local=false){
- const article=make('article',undefined,'archive-record');article.append(make('div',(row.public_date||'日期待补充')+' / '+row.category+(local?' / 本机草稿':row.published?'':' / 云端草稿'),'meta'));
+ const article=make('article',undefined,'archive-record');article.append(make('div',(row.public_date||'日期待补充')+(kind==='shorts'&&!window.TAESAN_WORKSPACE?'':' / '+row.category)+(local?' / 本机草稿':row.published?'':' / 云端草稿'),'meta'));
  if(safe(row.cover_url)){const img=make('img');img.src=safe(row.cover_url);img.alt=row.title+' 封面';img.loading='lazy';img.className='cover';if(kind==='stage'&&safe(row.source_url)){const link=make('a');link.href=safe(row.source_url);link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label','观看 '+row.title);link.append(img);article.append(link);}else article.append(img);}
  article.append(make('h2',row.title));if(row.event_name)article.append(make('p',row.event_name,'meta'));if(row.collaborators)article.append(make('p','合作 / '+row.collaborators,'meta'));if(row.content_zh)article.append(make('p',row.content_zh));if(row.original_ko){const ko=make('blockquote',row.original_ko);ko.lang='ko';article.append(ko);}
  const photos=make('div',undefined,'photos');for(const u of row.image_urls||[])if(safe(u)){const img=make('img');img.src=safe(u);img.alt=row.title;img.loading='lazy';photos.append(img);}for(const p of row.images||[]){const img=make('img');img.alt=row.title;img.loading='lazy';photos.append(img);if(client)void signed(img,p);}if(photos.childElementCount)article.append(photos);
@@ -34,7 +34,7 @@ function draw(row,local=false){
 }
 function render(){
  const word=$('search').value.trim().toLowerCase(),cat=$('category').value;
- const all=[...cloud.map(row=>({row,local:false})),...legacy.map(row=>({row,local:false})),...drafts.map(row=>({row,local:true}))].filter(({row})=>(kind!=='stage'||window.TAESAN_WORKSPACE||row.category==='个人直拍')&&(!cat||row.category===cat)&&(!word||[row.title,row.content_zh,row.original_ko,row.event_name,row.collaborators,...(row.tags||[])].join(' ').toLowerCase().includes(word))).sort((a,b)=>{const date=(a.row.public_date||'').localeCompare(b.row.public_date||'');return ($('sort').value==='asc'?date:-date)||a.row.id.localeCompare(b.row.id);});
+ const all=[...cloud.map(row=>({row,local:false})),...legacy.map(row=>({row,local:false})),...drafts.map(row=>({row,local:true}))].filter(({row})=>(kind!=='stage'||window.TAESAN_WORKSPACE||row.category==='个人直拍')&&(kind==='shorts'&&!window.TAESAN_WORKSPACE||!cat||row.category===cat)&&(!word||[row.title,row.content_zh,row.original_ko,row.event_name,row.collaborators,...(row.tags||[])].join(' ').toLowerCase().includes(word))).sort((a,b)=>{const date=(a.row.public_date||'').localeCompare(b.row.public_date||'');return ($('sort').value==='asc'?date:-date)||a.row.id.localeCompare(b.row.id);});
  $('records').replaceChildren();all.slice(0,visible).forEach(({row,local})=>$('records').append(draw(row,local)));$('more').hidden=all.length<=visible;
  if(loadFailed)note('云端读取失败，请重试。当前仅展示可读取的本机草稿。');else if(available)note(all.length?`${Math.min(all.length,visible)} / ${all.length} 份档案`:'暂无匹配档案');else note('此模块尚未启用云端数据。');
  if(!all.length)$('records').append(make('p',available?'暂无匹配档案。':'档案待整理。'));
@@ -57,6 +57,7 @@ async function init(){
  const video=['stage','shorts'].includes(kind);$('koreanLabel').hidden=video;$('eventLabel').hidden=kind!=='stage';$('collaboratorsLabel').hidden=kind!=='shorts';$('content').required=!video;
  for(const id of ['category','editCategory']){if(id==='category'){const o=make('option','全部分类');o.value='';$(id).append(o);}for(const c of cfg.categories){const o=make('option',c);o.value=c;$(id).append(o);}}
  stageCategories();
+ if(kind==='shorts'&&!window.TAESAN_WORKSPACE){$('category').value='';$('category').hidden=true;$('category').style.display='none';$('moduleSubtitle').hidden=true;}
  if(window.TAESAN_WORKSPACE)readDrafts();reset();$('editorPanel').hidden=!window.TAESAN_WORKSPACE||!window.TAESAN_PREVIEW;$('saveCloud').disabled=true;$('files').disabled=true;
  $('manage').onclick=()=>{if(window.TAESAN_PREVIEW||admin){$('editorPanel').hidden=false;$('editorPanel').scrollIntoView({behavior:'smooth'});}else $('login').showModal();};
  $('closeLogin').onclick=()=>$('login').close();$('newRecord').onclick=reset;$('cancel').onclick=reset;
