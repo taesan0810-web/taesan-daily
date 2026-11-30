@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const $=id=>document.getElementById(id),ADMIN='0c40000a-9f2c-46dc-8ba7-a0b016e6988e';
-  const modules={childhood:{name:'童年照管理',path:'childhood-admin.html'},daily:{name:'营业 / DM / 媒体',path:'daily.html?tab=manage'},tmi:{name:'TMI',path:'thoughts.html'},thoughts:{name:'THOUGHTS',path:'thoughts.html'},stage:{name:'STAGE',path:'stage.html'},shorts:{name:'SHORT VIDEOS',path:'short-videos.html'},music:{name:'MUSIC',path:'music.html'},journey:{name:'Journey 地点',path:'journey-admin.html'}};
+  const modules={food:{name:'东东食谱 / 美食地图',path:'food.html'},childhood:{name:'童年照管理',path:'childhood-admin.html'},daily:{name:'营业 / DM / 媒体',path:'daily.html?tab=manage'},tmi:{name:'TMI',path:'thoughts.html'},thoughts:{name:'THOUGHTS',path:'thoughts.html'},stage:{name:'STAGE',path:'stage.html'},shorts:{name:'SHORT VIDEOS',path:'short-videos.html'},music:{name:'MUSIC',path:'music.html'},journey:{name:'Journey 地点',path:'journey-admin.html'}};
   let client,admin=false,current='daily';
   const frames=new Map();
   function select(key,push=true){
