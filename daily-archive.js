@@ -1,6 +1,6 @@
 // Keep legacy records available to management and photo archives.
-const publicPlatforms=['Weverse','Weverse Post','Weverse 回复','Weverse Reply','Weverse Live','成员推 / X','X','Instagram'];
-const publicEntries=()=>entries().filter(x=>publicPlatforms.includes(x.platform)&&!/^DM$/i.test(x.kind||''));
+const publicPlatforms=['Weverse','Weverse Post','成员推 / X','X','Instagram'];
+const publicEntries=()=>entries().filter(x=>publicPlatforms.includes(x.platform)&&!isWeverseReply(x)&&!(/回复|reply|直播|live/i.test(x.kind||''))&&!/^DM$/i.test(x.kind||''));
 const platformName=x=>isWeverseReply(x)?'Weverse Reply':x.platform==='Weverse'?'Weverse Post':x.platform==='成员推 / X'?'X':x.platform;
 function publicFilter(list,value){return value==='全部平台'?list:list.filter(x=>platformName(x)===value);}
 function renderPublicDaily(){
@@ -13,14 +13,14 @@ function renderPublicMonth(){
  const rows=publicFilter(publicEntries().filter(x=>x.date.startsWith(month)),$('monthPlatform').value),dm=dms().filter(x=>x.date.startsWith(month));
  $('monthTitle').textContent=month+' / MONTHLY ARCHIVE';
  const active=new Set([...rows.map(x=>x.date),...dm.filter(x=>['text','voice','photos','videos'].some(k=>Number(x[k])>0)).map(x=>x.date)]);
- stats($('monthStats'),[[rows.length,'公开营业条目'],[active.size,'营业日期（含 DM）'],[rows.filter(x=>platformName(x)==='Weverse Post').length,'Weverse Post'],[rows.filter(isWeverseReply).length,'Weverse Reply']]);
+ stats($('monthStats'),[[rows.length,'公开营业条目'],[active.size,'营业日期（含 DM）'],[rows.filter(x=>platformName(x)==='Weverse Post').length,'Weverse Post'],[rows.filter(x=>platformName(x)==='X'||platformName(x)==='Instagram').length,'IG / 成员推']]);
  const box=$('monthList');box.replaceChildren();const links=make('div',undefined,'archive-actions');
  for(const [label,url]of [['PHOTO WALL','daily.html?tab=photos&month='+month],['DM COUNTS','daily.html?tab=dm&month='+month]]){const a=make('a',label+' ↗');a.href=url;links.append(a);}box.append(links);
  const dates=[...new Set(rows.map(x=>x.date))].sort();if(!dates.length)box.append(make('p','这个月暂无公开营业记录。','tiny'));
  for(const date of dates){const group=make('details',undefined,'dateblock'),summary=make('summary',date+' / '+rows.filter(x=>x.date===date).length+' 条');group.append(summary);rows.filter(x=>x.date===date).forEach(row=>group.append(record(row)));box.append(group);}
 }
 renderDaily=renderPublicDaily;renderMonth=renderPublicMonth;
-for(const id of ['dayPlatform','monthPlatform']){const select=$(id);select.replaceChildren();for(const value of ['全部平台','Weverse Post','Weverse Reply','Weverse Live','X','Instagram']){const o=make('option',value);o.value=value;select.append(o);}}
+for(const id of ['dayPlatform','monthPlatform']){const select=$(id);select.replaceChildren();for(const value of ['全部平台','Weverse Post','X','Instagram']){const o=make('option',value);o.value=value;select.append(o);}}
 $('dayPlatform').onchange=renderDaily;$('monthPlatform').onchange=renderMonth;
 $('dayPicker').onchange=e=>{if(!e.target.value)return;chosen=e.target.value;calMonth=chosen.slice(0,7);renderDaily();};
 $('monthPicker').onchange=e=>{if(!e.target.value)return;month=e.target.value;renderMonth();};
