@@ -34,7 +34,7 @@ function draw(row,local=false){
 }
 function render(){
  const word=$('search').value.trim().toLowerCase(),cat=$('category').value;
- const all=[...cloud.map(row=>({row,local:false})),...legacy.map(row=>({row,local:false})),...drafts.map(row=>({row,local:true}))].filter(({row})=>(!cat||row.category===cat)&&(!word||[row.title,row.content_zh,row.original_ko,row.event_name,row.collaborators,...(row.tags||[])].join(' ').toLowerCase().includes(word))).sort((a,b)=>{const date=(a.row.public_date||'').localeCompare(b.row.public_date||'');return ($('sort').value==='asc'?date:-date)||a.row.id.localeCompare(b.row.id);});
+ const all=[...cloud.map(row=>({row,local:false})),...legacy.map(row=>({row,local:false})),...drafts.map(row=>({row,local:true}))].filter(({row})=>(kind!=='stage'||window.TAESAN_WORKSPACE||row.category==='个人直拍')&&(!cat||row.category===cat)&&(!word||[row.title,row.content_zh,row.original_ko,row.event_name,row.collaborators,...(row.tags||[])].join(' ').toLowerCase().includes(word))).sort((a,b)=>{const date=(a.row.public_date||'').localeCompare(b.row.public_date||'');return ($('sort').value==='asc'?date:-date)||a.row.id.localeCompare(b.row.id);});
  $('records').replaceChildren();all.slice(0,visible).forEach(({row,local})=>$('records').append(draw(row,local)));$('more').hidden=all.length<=visible;
  if(loadFailed)note('云端读取失败，请重试。当前仅展示可读取的本机草稿。');else if(available)note(all.length?`${Math.min(all.length,visible)} / ${all.length} 份档案`:'暂无匹配档案');else note('此模块尚未启用云端数据。');
  if(!all.length)$('records').append(make('p',available?'暂无匹配档案。':'档案待整理。'));
@@ -44,11 +44,11 @@ async function auth(){if(!client)return;const {data,error}=await client.auth.get
 function stageCategories(){
  if(kind!=='stage'||window.TAESAN_WORKSPACE)return;
  const nav=make('nav',undefined,'stage-categories');nav.setAttribute('aria-label','舞台分类');
- const labels=['全部','个人直拍','团体舞台','合作舞台'];
- const values=['',...cfg.categories];
+ const labels=['个人直拍'];
+ const values=['个人直拍'];
  function active(){for(const button of nav.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.category===$('category').value));}
  values.forEach((value,index)=>{const button=action(labels[index],()=>{$('category').value=value;visible=24;render();active();const url=new URL(location.href);if(value)url.searchParams.set('category',value);else url.searchParams.delete('category');history.replaceState(null,'',url);});button.dataset.category=value;nav.append(button);});
- const requested=new URLSearchParams(location.search).get('category');if(values.includes(requested))$('category').value=requested;
+ const requested=new URLSearchParams(location.search).get('category');$('category').value=values.includes(requested)?requested:'个人直拍';
  $('category').hidden=true;$('category').closest('.archive-toolbar').before(nav);active();
  $('sort').options[0].textContent='发布日期 · 新到旧';$('sort').options[1].textContent='发布日期 · 旧到新';
 }
