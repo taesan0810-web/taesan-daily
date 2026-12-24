@@ -56,6 +56,10 @@ function renderMusic(){
   if(!x.source_url)info.append(make('div','原帖来源待补充','tiny'));
   let links=make('div',undefined,'links');let qq=safeMusicLink(x.qq_url);
   if(qq&&/^https:\/\/(?:y\.qq\.com|c\.y\.qq\.com|c6\.y\.qq\.com)\//i.test(qq))link(links,'🎵 QQ 音乐',qq);
+  else if(x.title){
+   const term=[x.title,(x.artist||'').split(';')[0]].filter(Boolean).join(' ');
+   link(links,'在 QQ 音乐搜索','https://y.qq.com/n/ryqq_v2/search?w='+encodeURIComponent(term)+'&t=song');
+  }
   link(links,'🎧 Spotify',safeMusicLink(x.spotify_url));link(links,'↗ 推荐原帖',safeMusicLink(x.source_url));
   info.append(links);if(x.notes)info.append(make('p',x.notes));row.append(info);box.append(row);
  })
