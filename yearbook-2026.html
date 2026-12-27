@@ -1,0 +1,151 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>2026 · Taesan Yearbook</title><meta name="theme-color" content="#17233e">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#18243d;color:#17223c;font:16px Arial,"PingFang SC",sans-serif;--blue:#2349d5;--lime:#e1fc79;--paper:#faf8ef}button,a{color:inherit;font:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}button{border:0;background:none;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #ff813d;outline-offset:-4px}button:active{opacity:.76}img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%}img.fail{visibility:hidden}h1,h2,p{margin:0}p{line-height:1.7;font-size:clamp(15px,1.95dvh,19px);white-space:pre-line;text-wrap:pretty}main{margin:auto;width:min(100%,500px);background:var(--paper);position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding: max(16px,env(safe-area-inset-top)) 21px max(16px,env(safe-area-inset-bottom));overflow:hidden;isolation:isolate}
+nav,footer,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+small,nav,.bar,.micro,.row,footer span{font: bold 12px/1.45 ui-monospace,monospace;letter-spacing:.035em}
+nav{min-height:40px}nav button,nav a{padding:11px 0}nav b{font-size:16px;letter-spacing:-.06em}
+article{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(13px,2.6dvh,30px);padding:2.5dvh 0}
+footer button{min-height:49px;padding:0 19px;border-radius:40px;font-weight:700;background:#17223c;color:white}footer button:first-child{border:1px solid currentColor;color:inherit;background:none}
+#progress{display:flex;gap:4px;margin:5px 0}#progress i{flex:1;height:4px;background:currentColor;opacity:.2;border-radius:10px}#progress .on{opacity:1}
+h1,h2,.big{font-weight:900;letter-spacing:-.055em;line-height:1.06}h1{font-size:clamp(42px,13vw,66px)}h2{font-size:clamp(29px,8.4vw,43px);line-height:1.2}strong{color:var(--blue)}.big{font:900 clamp(74px,14dvh,130px)/.94 Arial;letter-spacing:-.085em}.micro{display:block}.desk{background-color:#d9e5ff;background-image:radial-gradient(#7796d566 .85px,transparent 1px);background-size:14px 14px}.desk article{gap:2dvh}.desk h1{font:900 clamp(46px,13.5vw,68px)/.88 Arial;letter-spacing:-.08em;color:var(--blue)}
+.window{border:2px solid #18243d;background:var(--paper);box-shadow:5px 5px #18243d;border-radius:10px;overflow:hidden}.bar{background:var(--blue);color:white;padding:7px 12px;border-bottom:2px solid #18243d}
+.trip{display:flex;gap:4px;padding:7px;height:clamp(150px,26dvh,280px)}.trip img{min-width:0;flex:1}.pick{display:flex;text-align:left;gap:14px;align-items:center;padding:14px 12px;border-top:1px solid #17223c55;width:100%}.pick b{display:block;font-size:19px}.pick small{font-size:11px}.pick i{margin-left:auto;font:24px Arial}.folder{width:49px;height:33px;border:2px solid;border-radius:4px;background:var(--lime);position:relative;flex:none;margin-top:5px;box-shadow:2px 2px}.folder:before{content:"";position:absolute;top:-8px;left:-2px;width:22px;height:7px;background:inherit;border:2px solid;border-bottom:0;border-radius:4px 6px 0 0}.pick:last-child .folder{background:#ffb6ca}
+.blue{background:var(--blue);color:white}.blue strong,.black strong{color:var(--lime)}.blue footer button:last-child,.black footer button:last-child{background:var(--lime);color:#17223c}.pink{background:#ffcfdd}.green{background:var(--lime)}.black{background:#111624;color:#fff}
+.story{height:clamp(184px,34dvh,380px);background:#b5caff;overflow:hidden;border-radius:12px;position:relative}.story small,.panel small{position:absolute;bottom:12px;left:12px;background:#10142add;color:white;border-radius:5px;padding:5px 9px}
+.stack{display:grid;gap:5px}.panel{height:clamp(115px,19dvh,218px);border-radius:10px;position:relative;overflow:hidden;text-align:left;background:linear-gradient(130deg,#1c459f,#642f67)}.panel:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0007,transparent 75%)}.panel small,.panel b{z-index:1;left:13px;text-shadow:0 1px 5px #1129}.panel b{position:absolute;top:8px;font:800 24px Arial;letter-spacing:-1px}.panel small{background:none;bottom:7px;padding:0}.panel em{position:absolute;right:15px;top:15px;font-style:normal;z-index:1;text-shadow:0 0 4px #111}.panel .words{position:absolute;right:9%;top:39%;font-size:20px;transform:rotate(-5deg)}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.wall .panel{height:12dvh;min-height:76px}.wall small{background:#111a;font-size:12px;padding:2px 6px;border-radius:2px;bottom:4px;left:4px}
+.chart{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:22dvh}.chart div{text-align:center;font: bold 11px monospace}.chart i{display:block;background:var(--blue);margin:5px auto;width:86%;border-radius:3px}.table .row{padding:12px 0;border-bottom:1px solid;font-size:15px}.table b{font:900 22px Arial}
+.note{border:1.5px solid;border-radius:10px;padding:19px;background:var(--paper);color:#17223c;box-shadow:4px 4px #17223c}.note p{margin-top:10px}.fine{font-size:12px;line-height:1.6}.pair{display:flex;gap:9px}.pair .story{width:50%;height:29dvh}
+dialog{padding:15px;background:#151929;color:white;border:0;border-radius:16px;width:min(94vw,480px)}dialog::backdrop{background:#080d1cd9}dialog img{max-height:62dvh;object-fit:contain;height:auto}dialog button{padding:13px}dialog p{padding:14px 0}dialog a{color:var(--lime);display:inline-block;padding:10px 0}
+@media(min-width:600px){body{background:radial-gradient(#34405a 1px,transparent 1px) 0 0/16px 16px,#131d31}main{box-shadow:0 0 60px #0004}}
+@media(max-height:720px){article{gap:12px;padding:12px 0}.panel{height:17dvh}.pick{padding:10px}.big{font-size:74px}.story{height:27dvh}main{padding-top:8px;padding-bottom:max(10px,env(safe-area-inset-bottom))}}
+.black:has(.stack) article,.black:has(.wall) article{gap:1.5dvh;padding:1.4dvh 0}
+.stack .panel[data-shot="2"] img{object-position:50% 55%}
+.stack .panel[data-shot="3"] img{object-position:50% 31%}
+.stack .panel[data-shot="5"] img{object-position:50% 27%}
+.stack .panel[data-shot="7"] img{object-position:50% 52%}
+.wall .words{font-size:12px;right:10%;top:22%}
+@media(max-height:810px){.stack .panel{height:17.5dvh;min-height:88px}.black:has(.stack) h2,.black:has(.wall) h2{font-size:clamp(23px,4.3dvh,33px)}.wall .panel{min-height:52px;height:11.2dvh}}
+@media(max-height:630px){.stack .panel{height:16.6dvh}.black:has(.stack) article,.black:has(.wall) article{gap:7px;padding:5px 0}.stack small{font-size:10px}.black article>small{font-size:10px}}
+</style>
+<script src="preview-config.js"></script><script src="preview-guard.js"></script><script src="supabase-config.js"></script>
+<main><nav></nav><div id="progress"></div><article aria-live="polite"></article><footer></footer></main>
+<dialog><div class="row"><span></span><button aria-label="关闭">关闭 ×</button></div><section></section></dialog>
+<script>
+const shots=[["10-23","10:05","https://shwilnzlpychjoasvqtg.supabase.co/storage/v1/object/public/daily-photos/entries/3a422877-0921-412e-9e94-7917c07dd43d.jpg","Instagram"],["11-12","16:30","https://shwilnzlpychjoasvqtg.supabase.co/storage/v1/object/public/daily-photos/entries/f9a45278-8784-42b9-9016-5cb8e1474378.jpg","成员推 / X"],["12-02","17:26","assets/weverse/2026/3-244449748-01.png","Weverse"],["08-12","20:00","https://shwilnzlpychjoasvqtg.supabase.co/storage/v1/object/public/daily-photos/entries/1f48491f-9650-45c8-ba42-5bebf0b7cabd.jpg","Instagram"],["01-09","20:06","https://shwilnzlpychjoasvqtg.supabase.co/storage/v1/object/public/daily-photos/entries/a2390fc6-02e3-45a5-b01a-531f5fa93560.jpg","成员推 / X"],["03-06","20:07","https://shwilnzlpychjoasvqtg.supabase.co/storage/v1/object/public/daily-photos/entries/abb86acd-0be7-43b1-a5b1-e261f281f688.jpg","成员推 / X"],["05-02","21:57","https://shwilnzlpychjoasvqtg.supabase.co/storage/v1/object/public/daily-photos/entries/f853aa21-e77e-4b77-b090-6bfd40a82fab.jpg","Weverse"],["07-08","22:02","https://shwilnzlpychjoasvqtg.supabase.co/storage/v1/object/public/daily-photos/entries/d42422cb-523e-4f5d-be84-a252e704d28b.jpg","Weverse"],["09-01","22:19","https://shwilnzlpychjoasvqtg.supabase.co/storage/v1/object/public/daily-photos/entries/98273ff5-27ac-4889-90e5-dd39fde9ad2d.jpg","Weverse"],["02-23","00:10","","Weverse"],["04-06","00:43","https://shwilnzlpychjoasvqtg.supabase.co/storage/v1/object/public/daily-photos/entries/cf7a76e6-08da-4d3a-a2fc-9a0f95aa8460.jpg","Weverse"],["06-04","01:01","https://shwilnzlpychjoasvqtg.supabase.co/storage/v1/object/public/daily-photos/entries/a6017eb5-0592-47d8-9255-f9067faca4d1.jpg","Weverse"],["01-31","","assets/weverse/2026/1-169392911-01.jpg","Weverse"],["02-10","","assets/weverse/2026/3-220227963-01.jpg","Weverse"],["03-29","","assets/weverse/2026/3-224941268-01.jpg","Weverse"],["08-10","18:52","https://shwilnzlpychjoasvqtg.supabase.co/storage/v1/object/public/daily-photos/entries/304f07ae-d66a-4bc7-8f14-e457f865faf8.jpg","Weverse"],["09-09","21:15","https://shwilnzlpychjoasvqtg.supabase.co/storage/v1/object/public/daily-photos/entries/d9a08b91-d7b5-4e6e-843c-3fb2ff94ce51.jpg","成员推 / X"],["11-01","00:10","https://shwilnzlpychjoasvqtg.supabase.co/storage/v1/object/public/daily-photos/entries/8c0148f0-3542-4549-8845-d50189f5f968.jpg","Weverse"],["12-13","20:14","assets/weverse/2026/3-244874734-01.jpg","Weverse"],["07-13","01:30","https://shwilnzlpychjoasvqtg.supabase.co/storage/v1/object/public/daily-photos/entries/52634ddd-103a-4f0d-8be4-de047d532037.jpg","Weverse"],["01-28","","assets/weverse/2026/3-219254756-01.png","Weverse"]];
+const cache=[[["01-05","W",1,0],["01-09","成",3,0],["01-11","W",8,0],["01-17","W",1,0],["01-21","W",2,0],["01-22","W",2,0],["01-24","W",0,0],["01-28","W",1,0],["01-31","W",3,0],["02-05","W",1,0],["02-10","W",1,0],["02-13","W",3,0],["02-15","W",3,0],["02-17","W",2,0],["02-21","W",2,0],["02-23","W",0,0],["02-26","W",1,0],["02-28","W",0,0],["03-02","W",1,0],["03-06","成",3,0],["03-09","W",3,0],["03-13","W",5,0],["03-24","W",1,0],["03-29","W",4,0],["04-03","W",1,0],["04-06","W",1,0],["04-11","成",3,1],["04-19","W",1,0],["04-24","W",1,0],["04-27","W",1,0],["05-02","W",2,0],["05-04","W",1,0],["05-06","W",1,0],["05-08","W",1,0],["05-09","W",3,0],["05-09","W",0,0],["05-11","成",4,0],["05-14","W",0,0],["05-15","成",3,0],["05-17","W",9,0],["05-19","W",4,0],["05-20","W",0,0],["05-29","W",0,1],["05-29","W",0,0],["05-30","W",2,0],["06-01","I",7,0],["06-02","I",4,0],["06-04","W",2,0],["06-05","W",1,0],["06-08","W",1,0],["06-12","W",3,0],["06-12","成",3,1],["06-14","W",5,0],["06-14","W",1,0],["06-19","W",1,0],["06-21","W",2,0],["06-23","W",0,0],["06-27","W",1,0],["06-29","W",0,0],["06-30","W",1,0],["07-08","W",1,0],["07-11","W",1,0],["07-13","W",2,1],["07-17","成",0,1],["07-18","W",0,0],["07-19","成",4,0],["07-19","W",0,0],["07-20","W",2,0],["07-23","W",0,0],["07-27","W",1,0],["07-30","W",3,0],["08-01","W",0,1],["08-02","W",3,0],["08-05","W",0,0],["08-06","W",1,0],["08-09","W",0,0],["08-10","W",8,0],["08-12","I",4,0],["08-16","W",1,0],["08-19","W",4,0],["08-20","W",0,0],["08-21","W",1,0],["08-22","W",4,0],["08-26","W",1,0],["08-29","W",5,0],["08-30","W",3,0],["09-01","W",3,0],["09-04","W",3,0],["09-04","W",2,0],["09-06","W",1,0],["09-09","W",1,0],["09-09","成",4,0],["09-11","W",6,0],["09-15","W",1,0],["09-18","W",2,0],["09-20","W",1,0],["09-23","I",3,0],["09-23","W",0,0],["09-25","W",2,0],["09-25","W",0,0],["09-26","成",1,0],["09-28","W",0,0],["09-28","成",4,0],["09-29","W",3,0],["10-01","W",0,0],["10-01","W",2,0],["10-07","W",1,0],["10-08","W",5,0],["10-15","W",2,0],["10-17","成",4,0],["10-17","W",2,0],["10-20","W",3,0],["10-21","I",3,0],["10-22","W",8,1],["10-23","I",2,0],["10-29","W",1,0],["10-29","W",1,0],["10-29","W",2,0],["10-29","W",0,0],["11-01","W",5,0],["11-05","成",4,0],["11-06","W",2,0],["11-07","成",4,0],["11-08","W",0,1],["11-09","成",4,0],["11-10","W",1,0],["11-12","成",4,0],["11-13","W",0,1],["11-15","W",1,0],["11-20","W",0,1],["11-20","W",0,1],["11-22","成",11,0],["11-25","成",20,0],["11-29","W",12,1],["12-02","W",1,0],["12-04","W",5,2],["12-05","W",0,0],["12-13","W",1,0]],[["10-01",138,2,3,0],["10-02",267,2,6,0],["10-03",270,1,2,0],["10-04",245,1,1,0],["10-05",138,1,5,0],["10-06",177,1,4,0],["10-07",77,0,1,0],["10-08",92,1,3,0],["10-09",68,2,3,0],["10-10",80,1,0,0],["10-11",51,0,0,0],["10-12",69,0,7,0],["10-13",49,0,5,4],["10-14",38,0,0,0],["10-15",32,0,0,1],["10-16",72,0,4,0],["10-17",52,0,1,0],["10-18",96,0,3,0],["10-19",78,0,1,0],["10-20",59,0,0,0],["10-21",129,0,1,0],["10-22",134,5,1,0],["10-23",130,0,1,0],["10-24",74,0,1,0],["10-25",106,0,2,0],["10-26",27,0,1,0],["10-27",20,0,3,0],["10-28",44,0,2,0],["10-29",81,0,5,0],["10-30",61,0,5,0],["10-31",47,0,1,0],["11-01",41,0,0,0],["11-02",29,0,4,0],["11-03",79,0,1,0],["11-04",26,0,3,0],["11-05",67,0,0,0],["11-06",35,0,2,1],["11-07",71,0,1,0],["11-08",55,0,3,0],["11-09",57,0,1,0],["11-10",60,0,2,0],["11-11",63,0,1,0],["11-12",111,0,3,0],["11-13",32,0,3,0],["11-14",19,0,2,0],["11-15",107,0,6,0],["11-16",40,0,2,0],["11-17",74,0,1,0],["11-18",47,0,7,0],["11-19",73,0,0,0],["11-20",102,0,3,0],["11-21",34,0,2,0],["11-22",52,0,0,1],["11-23",84,0,3,0],["11-24",52,0,0,0],["11-25",31,0,0,0],["11-26",25,0,1,0],["11-27",49,0,1,0],["11-28",52,0,0,0],["11-29",48,0,0,0],["11-30",62,0,0,0]]];
+const captions=['The way we are','尼亚加拉的水汽，让所有人都年轻了一点。','一张自拍，帽檐压得低低的。','香草冰淇淋，为什么是蓝色的？','黏黏糊糊。','那个想着巴黎写歌的男孩，真的到了巴黎。','晚安，我爱你。','今晚吃西红柿。','给 ONEDOOR 的晚安。','过了零点十分钟，东旼写下了出道一千天的感谢。','又多送了一个「安」。','忙碌运转的 TAESAN 的一天。','面包好吃，衣服还粘上了羊毛。','要买炒栗子吗？','从巴黎带回来的照片。','生日信、剪辑和生咖，他都有看到。','九月，他给大家看了新贝斯。','ONEDOOR 这个名字三岁了。','晚安，ONEDOOR。','下班后，喝一杯西红柿汁。','戴上了眼镜。'];
+const $=s=>document.querySelector(s),main=$('main'),dialog=$('dialog'),article=$('article');
+const img=i=>'<img alt="'+shots[i][0].replace('-',' 月 ')+' 日公开照片" src="'+shots[i][2]+'">';
+const date=i=>shots[i][0].replace('-','.');
+const still=i=>'<button class="story" data-shot="'+i+'">'+img(i)+'<small>'+date(i)+' ↗</small></button>';
+const caption=s=>'<p>'+s+'</p>', micro=s=>'<span class="micro">'+s+'</span>';
+const card=(theme,tag,title,inside)=>[theme,micro(tag)+'<h2>'+title+'</h2>'+inside];
+const table=items=>'<div class="table">'+items.map(([key,value])=>'<div class="row">'+key+'<b>'+value+'</b></div>').join('')+'</div>';
+let data=cache,source='已保存的站内记录',mode='',step=0,pages=[];
+function numbers(){
+ const [a,d]=data, sums=[1,2,3,4].map(k=>d.reduce((v,r)=>v+Number(r[k]||0),0));
+ const days=[...new Set([...a,...d.filter(r=>r.slice(1).some(n=>n>0))].map(r=>r[0]))];
+ const months=Array.from({length:12},(_,i)=>days.filter(day=>Number(day.slice(0,2))===i+1).length);
+ const peak=Math.max(...months),winners=months.flatMap((m,i)=>m===peak?[i+1]:[]).join('、');
+ const bars='<div class="chart">'+months.map((n,i)=>'<div>'+n+'<i style="height:'+Math.max(1,16*n/(peak||1))+'dvh;opacity:'+(n===peak?1:.45)+'"></i>'+(i+1)+'</div>').join('')+'</div>';
+ const end=arr=>arr.length?arr.map(r=>r[0]).sort().at(-1).replace('-','.'):'暂无';
+ const media=k=>a.reduce((n,r)=>n+Number(r[k]||0),0);
+ const total=sums.reduce((x,y)=>x+y,0);
+ const coverage=source+' · 公开帖至 '+end(a)+' · DM 至 '+end(d);
+ const platforms=['W','成','I'].map((k,i)=>[['Weverse','X','Instagram'][i],a.filter(row=>row[1]===k).length+' 条']);
+ return {days:days.length,peak,winners,bars,media,total,coverage,sums,platforms,count:a.length}
+}
+function wrap(){
+ const {days,peak,winners,bars,media,total,coverage,sums,platforms,count}=numbers();
+ return [
+ card('blue','01 / DAYS TOGETHER','这一年，有多少天<br>听到了他的消息？','<div class="big">'+days+'<span style="font-size:28px;letter-spacing:0"> 天</span></div>'+caption('有时是一大段话，有时只有一张自拍。\n哪怕同一天见了好几次，也只算一天。')+'<div class="fine">'+coverage+'<br>统计公开发帖或有 DM 的日期，未收录的日子不代表他没来。</div>'),
+ card('green','02 / MONTH BY MONTH','把见面的日子<br>一月一月数过去。',bars+caption('目前记录最多的是 '+winners+' 月，记下了 <b>'+peak+' 天</b>。')+'<div class="fine">横轴为月份，上方数字为当月去重后的营业天数。</div>'),
+ card('','03 / CAMERA ROLL','他在三个地方，<br>留下了 '+count+' 条动态。',table(platforms)+caption('公开帖里记录了 <strong>'+media(2)+' 张照片</strong>和 <strong>'+media(3)+' 段视频</strong>。')+'<div class="fine">按平台分别计帖，不含回复、直播和 DM。</div>'),
+ card('pink','04 / 2026.08.10','那天，祝福有了回音。',still(15)+caption('我们写信、剪视频，把咖啡店布置成他的生日。\n8 月 10 日，东旼在回信里一件件提到了它们。')),
+ card('blue','05 / 2026.10.01   ·   DM OPEN','还记得那天，<br>我们在等几点吗？','<div class="big">13:00</div><div class="note"><b>10 月 1 日　星期四</b>'+caption('离一点还有一分钟。\n手机拿在手里，明明还没到时间，还是想点进去再看一眼。')+'</div>'+caption('从这天下午开始，等他出现又多了一个地方。')),
+ card('','06 / INBOX','后来，收件箱里<br>有了 '+total.toLocaleString('en-US')+' 条消息。',table(['文字','语音','图片','视频'].map((k,i)=>[k,sums[i]]))+'<div class="fine">'+coverage+'<br>每种类型分别计数。这里只保留数量。</div>'),
+ card('green','07 / 东旼观察报告　·　口味','西红柿的下一集，<br>在五天后。','<div class="pair">'+still(7)+still(19)+'</div>'+caption('7 月 8 日晚上十点，他在吃西红柿。\n7 月 13 日凌晨一点半，下班后的那一杯，是西红柿汁。')),
+ card('pink','08 / 东旼观察报告　·　声音','9 月 9 日，星期三，<br>他来分享了两次。',still(16)+caption('14:18，重听一首老歌，觉得更好听了。\n21:15，来给我们看看他的新贝斯。')),
+ card('black','09 / 2026.11.01   ·   00:10','ONEDOOR，三岁了。',still(17)+caption('他说，刚开始叫起来还有点陌生的名字，已经变得很自然，也很珍贵。')),
+ card('blue','10 / GOOD NIGHT','这次，换我们说晚安。',still(18)+caption('一月，他说还在工作，顺便道了晚安。\n十二月，他又说，晚安，ONEDOOR。\n\n晚安，东旼。明年见。')+'<div class="fine">'+coverage+'</div>')];
+}
+function panel(i,mini=false){
+ let [day,t,url]=shots[i];
+ return '<button class="panel" data-shot="'+i+'" aria-label="查看 '+day+' '+t+'">'+(url?img(i):'<span class="words">1,000 days.</span>')+(mini?'':'<b>'+t+'</b><em>↗</em>')+'<small>'+date(i)+(mini?'':'　'+['十月','十一月','十二月','八月','一月','三月','五月','七月','九月','二月','四月','六月'][i])+'</small></button>';
+}
+function setlog(){
+ const blocks=[['白天','从十月的上午，走到十二月的傍晚。'],['晚上八点','七分钟，三个季节。'],['十点左右','两声晚安，中间夹着一颗西红柿。'],['过了零点','日历翻页了，他还没说完。']];
+ const seq=Array.from({length:12},(_,i)=>i).sort((a,b)=>shots[a][0].localeCompare(shots[b][0]));
+ return blocks.map(([t,s],i)=>card('black','SETLOG    /    '+t,s,'<div class="stack">'+[0,1,2].map(j=>panel(i*3+j)).join('')+'</div><small>发帖时间 · 点开看照片或文字</small>')).concat([card('black','12 MONTHS / ONE DAY','十二个月的泰山，<br>终于在同一天见面。','<div class="wall">'+seq.map(i=>panel(i,true)).join('')+'</div><small>01 — 12　点击重看那个瞬间</small>')])
+}
+function draw(){
+ const home=!mode;
+ main.className=home?'desk':pages[step][0];
+ $('nav').innerHTML=home?'<a href="daily.html?tab=yearly">← DAILY</a><b>TAESAN / 2026</b>':'<button data-go="home">← 目录</button><b>'+(mode==='setlog'?'SETLOG':'WRAPPED')+'</b><button data-go="share">复制链接</button>';
+ $('#progress').innerHTML=home?'':pages.map((_,i)=>'<i class="'+(i<=step?'on':'')+'"></i>').join('');
+ article.innerHTML=home?'<h1>TAESAN<br>YEARBOOK<span style="color:#e24c32">.</span></h1><div class="window"><div class="bar">2026 / MY DESKTOP <span>─　□　×</span></div><div class="trip">'+[12,14,18].map(img).join('')+'</div><button class="pick" data-go="setlog"><span class="folder"></span><span><b>01　泰山的一天</b><small>SETLOG　/　把十二个月折成一天</small></span><i>↗</i></button><button class="pick" data-go="wrapped"><span class="folder"></span><span><b>02　我们这一年</b><small>WRAPPED　/　共同回忆与东旼观察报告</small></span><i>↗</i></button></div><div class="fine" id="coverage">'+numbers().coverage+'</div>':pages[step][1];
+ $('footer').innerHTML=home?'<span>TAESAN DAILY</span><span>2 FILES　✦　2026</span>':'<button data-go="back">'+(step?'上一页':'目录')+'</button><span>'+String(step+1).padStart(2,'0')+' / '+pages.length+'</span><button data-go="next">'+(step<pages.length-1?'下一页 →':mode==='setlog'?'打开年度回顾 ↗':'再看 Setlog ↗')+'</button>';
+ window.scrollTo(0,0);
+}
+function openPage(m,n=0){
+ mode=['setlog','wrapped'].includes(m)?m:'';
+ pages=mode==='setlog'?setlog():mode?wrap():[];
+ step=n>=0&&n<pages.length?n:0;draw()
+}
+function route(){const [m,n]=location.hash.slice(1).split('/');openPage(m,parseInt(n,10)-1)}
+function go(m,n=0){
+ const hash=m==='home'?'#home':'#'+m+'/'+(n+1);
+ history.replaceState(null,'',hash);
+ openPage(m,n)
+}
+function move(d){
+ if(!mode||dialog.open)return;
+ if(step+d<0)go('home');else if(step+d>=pages.length)go(mode==='setlog'?'wrapped':'setlog');else go(mode,step+d)
+}
+function detail(i){
+ const [day,t,url,platform]=shots[i];
+ $('dialog span').textContent='2026.'+date(i)+'  '+t+'  /  '+platform;
+ $('dialog section').innerHTML=(url?img(i):'')+caption(captions[i])+'<a href="daily.html?tab=monthly&month=2026-'+day.slice(0,2)+'">翻看当月档案 ↗</a>';
+ dialog.showModal()
+}
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){e.target.className='fail';if(e.target.closest('dialog'))e.target.style.display='none';else if(e.target.closest('button'))e.target.closest('button').style.background='#364984'}},true);
+$('dialog button').onclick=()=>dialog.close();
+document.addEventListener('click',async e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-shot'))return detail(Number(b.dataset.shot));
+ const cmd=b.dataset.go;
+ if(cmd==='share'){try{await navigator.clipboard.writeText(location.href);b.textContent='已复制'}catch{prompt('复制本页链接',location.href)}return}
+ if(cmd==='next'||cmd==='back')move(cmd==='next'?1:-1);else if(cmd)go(cmd)
+});
+let start;
+main.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+main.addEventListener('touchend',e=>{if(!start||!mode||dialog.open)return;let x=e.changedTouches[0].clientX-start.clientX,y=e.changedTouches[0].clientY-start.clientY;start=null;if(Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.4){if(e.cancelable)e.preventDefault();move(x<0?1:-1)}},{passive:false});
+window.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+window.onpopstate=route;route();
+async function update(){
+ const key=window.TAESAN_SUPABASE_PUBLISHABLE_KEY;
+ if(!key)return;
+ async function load(table,fields){
+  const u=new URL('https://shwilnzlpychjoasvqtg.supabase.co/rest/v1/'+table);
+  u.searchParams.set('select',fields);u.searchParams.set('and','(date.gte.2026-01-01,date.lt.2027-01-01)');
+  u.searchParams.set('order',table==='entries'?'date,id':'date');
+  if(table==='entries')u.searchParams.set('platform','in.("Weverse","Weverse Post","成员推 / X","X","Instagram")');
+  let rows=[];
+  for(let offset=0;offset<20000;offset+=500){
+   u.searchParams.set('limit','500');u.searchParams.set('offset',offset);
+   let r=await fetch(u,{headers:{apikey:key},cache:'no-store'});if(!r.ok)throw Error('read');
+   const batch=await r.json();rows.push(...batch);if(batch.length<500)return rows
+  }
+  throw Error('limit')
+ }
+ const [posts,dm]=await Promise.all([load('entries','date,platform,kind,photo_count,video_count'),load('dm_stats','date,text,voice,photos,videos')]);
+ if(!posts.length||!dm.length)return;
+ data=[posts.filter(r=>!/回复|reply|直播|live|^DM$/i.test(r.kind||'')).map(r=>[r.date.slice(5),r.platform==='X'?'成':r.platform[0],r.photo_count,r.video_count]),dm.map(r=>[r.date.slice(5),r.text,r.voice,r.photos,r.videos])];
+ source='站内统计';
+ if(!mode)$('#coverage').textContent=numbers().coverage;
+ if(mode==='wrapped'){pages=wrap();if([0,1,2,5,9].includes(step)&&!dialog.open)draw()}
+}
+update().catch(()=>{});
+</script></html>
