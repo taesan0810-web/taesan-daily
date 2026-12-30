@@ -56,6 +56,12 @@ function stageCategories(){
 }
 async function init(){
  document.title=cfg.title+' / TAESAN PERSONAL ARCHIVE';$('moduleTitle').textContent=cfg.title;$('moduleSubtitle').textContent=cfg.subtitle;$('parent').textContent='← '+cfg.parent.toUpperCase();$('parent').href=cfg.parent+'.html';
+ if(kind==='stage'&&window.TAESAN_WORKSPACE){
+   cfg.categories.push('团综','综艺','花絮','直播');
+   $('event').placeholder='节目名或系列名，用于物料库分组';
+   $('tags').placeholder='有中文字幕请加标签「中字」';
+   $('moduleTitle').textContent='舞台与物料库';
+ }
  const video=['stage','shorts'].includes(kind);$('koreanLabel').hidden=video;$('eventLabel').hidden=kind!=='stage';$('collaboratorsLabel').hidden=kind!=='shorts';$('content').required=!video;
  for(const id of ['category','editCategory']){if(id==='category'){const o=make('option','全部分类');o.value='';$(id).append(o);}for(const c of cfg.categories){const o=make('option',c);o.value=c;$(id).append(o);}}
  stageCategories();
