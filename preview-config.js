@@ -1,2 +1,2 @@
-// Production release. The separate preview branch retains its read-only guard.
-window.TAESAN_PREVIEW = false;
+// Preview only. Do not promote this configuration to production.
+window.TAESAN_PREVIEW = true;
